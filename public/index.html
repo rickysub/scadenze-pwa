@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4F46E5">
+    <title>Le Mie Scadenze</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📅 Le Mie Scadenze</h1>
+            <div class="header-actions">
+                <button id="btnGestisciPicklist" class="btn-secondary">⚙️ Gestisci Opzioni</button>
+                <button id="btnInstall" class="btn-install" style="display: none;">Installa App</button>
+            </div>
+        </header>
+
+        <!-- Form per aggiungere/modificare scadenza -->
+        <div class="form-container">
+            <h2 id="formTitolo">Aggiungi nuova scadenza</h2>
+            <input type="hidden" id="scadenzaId">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="titolo">Titolo *</label>
+                    <input type="text" id="titolo" placeholder="Es: Pagare bolletta luce" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dataScadenza">Data Scadenza *</label>
+                    <input type="date" id="dataScadenza" required>
+                </div>
+                <div class="form-group">
+                    <label for="importo">Importo (€)</label>
+                    <input type="number" id="importo" placeholder="0.00" step="0.01" min="0">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria">
+                        <option value="">Caricamento...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="priorita">Priorità</label>
+                    <select id="priorita">
+                        <option value="">Caricamento...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="criticita">Criticità</label>
+                    <select id="criticita">
+                        <option value="">Caricamento...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="stato">Stato</label>
+                    <select id="stato">
+                        <option value="">Caricamento...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="descrizione">Descrizione</label>
+                <textarea id="descrizione" placeholder="Descrizione breve" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="note">Note aggiuntive</label>
+                <textarea id="note" placeholder="Note dettagliate" rows="3"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button id="btnSalva" class="btn-primary">💾 Salva Scadenza</button>
+                <button id="btnAnnulla" class="btn-secondary" style="display: none;">❌ Annulla</button>
+            </div>
+        </div>
+
+        <!-- Filtri -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="tutte">Tutte</button>
+            <button class="filter-btn" data-filter="Da fare">Da fare</button>
+            <button class="filter-btn" data-filter="In corso">In corso</button>
+            <button class="filter-btn" data-filter="Completata">Completate</button>
+        </div>
+
+        <!-- Lista scadenze -->
+        <div id="listaScadenze" class="lista-scadenze">
+            <p class="loading">Caricamento...</p>
+        </div>
+    </div>
+
+    <!-- Modal per gestire picklist -->
+    <div id="modalPicklist" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Gestisci Opzioni Picklist</h2>
+                <button id="btnChiudiModal" class="btn-close">✕</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="picklist-tabs">
+                    <button class="tab-btn active" data-tipo="priorita">Priorità</button>
+                    <button class="tab-btn" data-tipo="criticita">Criticità</button>
+                    <button class="tab-btn" data-tipo="stato">Stato</button>
+                    <button class="tab-btn" data-tipo="categoria">Categoria</button>
+                </div>
+
+                <div class="add-option">
+                    <input type="text" id="nuovaOpzione" placeholder="Aggiungi nuova opzione...">
+                    <button id="btnAggiungiOpzione" class="btn-primary">➕ Aggiungi</button>
+                </div>
+
+                <div id="listaOpzioni" class="lista-opzioni">
+                    <!-- Le opzioni verranno inserite qui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
